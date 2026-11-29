@@ -1,4 +1,3 @@
-i
 pipeline {
   agent {
     kubernetes {
@@ -330,16 +329,17 @@ CONFIG
 
               echo "Scanning image: ${IMAGE_TO_SCAN}"
 
-              trivy image \
-                --skip-version-check \
-                --scanners vuln \
-                --cache-dir .trivycache \
-                --severity HIGH,CRITICAL \
-                --ignore-unfixed \
-                --exit-code 1 \
-                --format table \
-                -o logs/trivy-report.txt \
-                "${IMAGE_TO_SCAN}"
+
+trivy image \
+  --skip-version-check \
+  --scanners vuln \
+  --cache-dir .trivycache \
+  --severity HIGH,CRITICAL \
+  --ignore-unfixed \
+  --exit-code 1 \
+  --format table \
+  -o logs/trivy-report.txt \
+  "${IMAGE_TO_SCAN}"
 
               status=$?
 
